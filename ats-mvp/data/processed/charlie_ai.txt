@@ -1,0 +1,9 @@
+
+Name: Charlie Davis
+Email: charlie@example.com
+Summary: Full Stack Developer with AI experience.
+Skills: Python, React, LangChain, OpenAI API, Vector Databases, Node.js.
+Experience:
+- AI Engineer at AI Labs (2022-Present): Building RAG pipelines.
+- Full Stack Dev at DevHouse (2018-2022): React + Node.js apps.
+Education: MS in AI, Stanford.

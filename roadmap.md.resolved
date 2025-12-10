@@ -1,0 +1,45 @@
+# ATS Product Roadmap & Gap Analysis
+
+## 📊 Status Overview
+**Current State**: functional AI-Powered **Screening & Matching MVP**.
+**Target State**: End-to-End **Recruitment Lifecycle Platform**.
+
+| Feature Area | Current Status | MVP Capabilities | Pending (Target Vision) |
+| :--- | :--- | :--- | :--- |
+| **Sourcing** | 🟡 Partial | Local Files, Mock External Ingestion | Integration with Real Job Boards (LinkedIn, Indeed APIs), Referral Portals, Internal Pools. |
+| **Screening** | 🟢 **Done** | JD Parsing, Resume Parsing, Semantic Search, AI Ranking & Scoring. | Automated Disqualification emails, bulk actions, detailed competency mapping. |
+| **Interviews** | 🔴 Pending | None | Auto-scheduling, Calendar Integration (Google/Outlook), Panel Coordination, Feedback Forms. |
+| **Offers** | 🔴 Pending | None | Approval Workflows, Offer Letter Generation, E-signature, Compensation Guardrails. |
+| **Onboarding** | 🔴 Pending | None | Handoff to HRMS, Pre-boarding portals, Equipment provisioning workflows. |
+| **Analytics** | 🔴 Pending | None | Time-to-hire, Funnel conversion rates, Diversity metrics, Sourcing effectiveness. |
+| **Tech/Infra** | 🟡 MVP | Local JSON DB, Local Files | Postgres/Cloud SQL, Cloud Storage (S3), Authentication/RBAC, Audit Trails. |
+
+## 🚀 Recommended Next Steps (Phased Approach)
+
+### Phase 1: The "Recruiter Core" (Weeks 1-4)
+*Focus: Turning the MVP into a usable workflow tool.*
+1.  **Database Migration**: Move from JSON/ChromaLocal to **PostgreSQL**. You need relational data for candidates, jobs, and interviews.
+2.  **Job Management**: Create "Create Job", "Publish Job", and "Manage Pipelines" (Kanban view of candidates).
+3.  **Candidate State Machine**: Track status (Applied -> Screened -> Interview -> Offer).
+4.  **Feedback Loop**: Add ability to add manual notes/ratings to candidates in the UI.
+
+### Phase 2: Interview Intelligence (Weeks 5-8)
+*Focus: Solving the scheduling pain point.*
+1.  **Calendar Integration**: Integrate Google/Microsoft Graph API for availability.
+2.  **Scheduling Bot**: AI agent to propose times to candidates via email.
+3.  **Interview Kits**: Structure feedback forms linked to the JD competencies.
+
+### Phase 3: Integrations & Autosourcing (Weeks 9-12)
+*Focus: Filling the top of the funnel.*
+1.  **Real Autosourcing**: Use APIs (like Proxycurl or official LinkedIn partners) to fetch real profile data.
+2.  **Email Integration**: Send/Receive emails directly within the platform.
+
+### Phase 4: Enterprise Features (Month 4+)
+*Focus: Scale, Compliance, and Analytics.*
+1.  **Offer Management**: Template-based offer generation.
+2.  **Analytics Dashboard**: Visualizing the funnel metrics.
+3.  **RBAC**: Admin/Recruiter/Hiring Manager roles.
+
+## 💡 MVP vs Vision Summary
+You have built the **"Brain"** (The AI Matching Engine).
+Now you need to build the **"Body"** (The Workflow, Database, and User Interface for daily operations).

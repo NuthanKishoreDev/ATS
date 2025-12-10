@@ -1,0 +1,62 @@
+# ATS MVP Walkthrough
+
+## Overview
+I have successfully built and verified the AI-powered ATS MVP. This application uses Google's Gemini 1.5 Flash to automatically parse Job Descriptions and Resumes, uses embeddings for semantic search, and provides detailed AI-driven scoring and ranking of candidates.
+
+## 🚀 Key Features Delivered
+
+1.  **AI-Powered Parsing**:
+    -   Extracts skills, experience, and education from PDF/TXT resumes and raw JD text.
+2.  **Semantic Search (RAG)**:
+    -   Finds candidates based on meaning (e.g., matching "Django" to "Python Backend") rather than just keywords.
+3.  **Smart Ranking**:
+    -   Retrieves the Top K matches and uses Gemini 1.5 Flash to score them (0-100%) based on Skill Match, Experience Fit, and overall suitability.
+4.  **External Source Integration**:
+    -   Mock integration with LinkedIn, Naukri, and Indeed to demonstrate fetching profiles from multiple sources.
+5.  **Data Management**:
+    -   **Inbox Workflow**: `data/resumes` acts as an inbox.
+    -   **Auto-Organization**: Successfully processed files move to `data/processed`.
+    -   **Reset**: A "Rubbish Bin" button to wipe the database and start fresh.
+
+## 🏗️ Architecture
+-   **Frontend**: Streamlit (Single Page App with unlocked workflow).
+-   **Backend**: FastAPI (Async endpoints).
+-   **AI Engine**: Google Gemini 1.5 Flash + Text Embeddings 004.
+-   **Vector Store**: Custom Local JSON Vector Store (lightweight ChromaDB replacement).
+
+## 🧪 Verification & Usage Flow
+
+### 1. Setup & Run
+```bash
+# Backend
+python -m uvicorn main:app --port 8000
+
+# Frontend
+python -m streamlit run app.py --server.port 8501
+```
+
+### 2. Job Description Analysis
+-   Paste a JD into the text area.
+-   Click **Analyze JD**.
+-   *Result*: The system extracts the core requirements and **unlocks** the Candidate Analysis section.
+
+### 3. Data Ingestion
+-   **Local**: Place PDF/TXT files in `ats-mvp/data/resumes` and click "Ingest Local Resumes".
+    -   *Action*: Files are read, parsed, embedded, and moved to `ats-mvp/data/processed`.
+-   **External**: Click "Ingest External Sources".
+    -   *Action*: Fetches mock profiles (Sarah Connor, Raj Patel) and adds them to the pool.
+
+### 4. Screening & Ranking
+-   Select **Top K** candidates (e.g., 5).
+-   Click **Find Best Matches**.
+-   *Result*: A ranked list appears with:
+    -   **Match Score** (e.g., 95%)
+    -   **Progress Bars** for Skills & Experience
+    -   **Metadata**: Email, Source, and Profile Links.
+    -   **AI Explanations**: Strengths and Gaps for each candidate.
+
+## 📂 Key Files
+-   [main.py](file:///d:/POC/ATS/ats-mvp/main.py): Backend Entrypoint
+-   [app.py](file:///d:/POC/ATS/ats-mvp/app.py): Streamlit UI Logic
+-   [services/ranking_engine.py](file:///d:/POC/ATS/ats-mvp/services/ranking_engine.py): The "Brain" (Scoring Logic)
+-   [api/candidate_routes.py](file:///d:/POC/ATS/ats-mvp/api/candidate_routes.py): File handling & Ingestion logic

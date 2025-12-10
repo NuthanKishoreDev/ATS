@@ -1,0 +1,9 @@
+
+Name: Bob Smith
+Email: bob.smith@example.com
+Summary: Frontend Developer focusing on React and Next.js.
+Skills: JavaScript, TypeScript, React, Next.js, HTML, CSS, TailwindCSS.
+Experience:
+- Frontend Engineer at WebSolutions (2021-Present): Built responsive dashboards.
+- Junior Dev at Agency X (2019-2021): Maintenance of legacy sites.
+Education: BA in Design.

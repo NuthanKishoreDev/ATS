@@ -1,0 +1,9 @@
+
+Name: Alice Johnson
+Email: alice.j@example.com
+Summary: Senior Backend Engineer with 7 years of experience in Python, FastAPI, and Microservices.
+Skills: Python, Django, FastAPI, Docker, Kubernetes, PostgreSQL, AWS.
+Experience:
+- Senior Backend Developer at TechCorp (2020-Present): Led a team of 5, built scalable APIs using FastAPI.
+- Backend Developer at StartUp Inc (2017-2020): Developed REST APIs using Django DRF.
+Education: BS in Computer Science, MIT.
